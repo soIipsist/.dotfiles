@@ -1,0 +1,12 @@
+# Install an .apkm bundle (all splits).
+# Usage: apkm_install <file.apkm>
+apkm_install() {
+  local f="$1" d rc
+  [ -f "$f" ] || { echo "usage: apkm_install <file.apkm>" >&2; return 1; }
+  d="$(mktemp -d)" || return 1
+  unzip -q "$f" -d "$d" || { rm -rf "$d"; return 1; }
+  adb install-multiple -r "$d"/*.apk
+  rc=$?
+  rm -rf "$d"
+  return $rc
+}

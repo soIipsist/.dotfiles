@@ -202,6 +202,10 @@ if [ -f ~/.torrents_aliases ]; then
     . ~/.torrents_aliases
 fi
 
+if [ -f ~/.adb_aliases ]; then
+    . ~/.adb_aliases
+fi
+
 if [ -f ~/.zsh_aliases ]; then
     . ~/.zsh_aliases
 fi
